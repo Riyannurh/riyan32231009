@@ -4,7 +4,16 @@ RUN apt-get update && apt-get install -y \
     zip unzip git curl sqlite3 libsqlite3-dev \
     libpng-dev libonig-dev libxml2-dev
 
-RUN docker-php-ext-install pdo pdo_sqlite mbstring bcmath gd
+RUN apt-get update && apt-get install -y \
+    libpq-dev \
+    zip unzip git curl \
+    libpng-dev libonig-dev libxml2-dev \
+    && docker-php-ext-install \
+    pdo \
+    pdo_pgsql \
+    mbstring \
+    bcmath \
+    gd
 
 RUN a2enmod rewrite
 
